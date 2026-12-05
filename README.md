@@ -1,5 +1,7 @@
 # Beacon × Finite Closure — Formal Foundations of Creation Barriers
 
+[![Verify Lean and independent finite models](https://github.com/GhostDriftTheory/beacon-finite-closure-creation-barriers/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/GhostDriftTheory/beacon-finite-closure-creation-barriers/actions/workflows/verify.yml)
+
 A compact Lean 4 companion to the **Independent Creation Barriers** evaluation.
 It formalizes how local compatibility, changing requirements, incomplete task
 information, repair costs, and permitted research paths interact. Both barriers
