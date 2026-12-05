@@ -2,50 +2,51 @@
 
 [![Verify Lean and independent finite models](https://github.com/GhostDriftTheory/beacon-finite-closure-creation-barriers/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/GhostDriftTheory/beacon-finite-closure-creation-barriers/actions/workflows/verify.yml)
 
-A compact Lean 4 companion to the **Independent Creation Barriers** evaluation.
-It formalizes how local compatibility, changing requirements, incomplete task
-information, repair costs, and permitted research paths interact. Both barriers
-and conditions that remove them are proved.
+This repository complements [Responsibility OS — Mathematical Foundations](https://github.com/GhostDriftTheory/responsibility-os-foundations) by formalizing the structural barriers that can arise when independently creating a cross-domain mathematical assurance framework such as Beacon × Finite Closure.
 
-**This is a verified conditional model, not an estimate of actual research cost,
-researcher scarcity, commercial value, or competitors' capabilities.** The
-hitting-set duality and categorical constructions build on existing mathematics.
+Using category theory and Lean 4, it connects four dimensions of independent creation:
+
+- **Problem discovery** — the additional design burden when relevant requirements remain unidentified.
+- **Mathematical integration** — the conditions under which locally valid results can be assembled into a globally compatible design.
+- **Economic constraints** — the minimum repair cost and its relationship to available resources.
+- **Organizational constraints** — the reachability of technically feasible designs under permitted research paths.
+
+The central question is not whether individual mathematical components can be understood or reproduced, but how changing requirements, interdependent design choices, costs, and research constraints can jointly obstruct independent creation. The formal results also establish conditions under which these barriers can be reduced or removed.
+
+**Scope.** These are machine-checked conditional models, not empirical estimates of actual research cost, researcher scarcity, commercial value, or competitors' capabilities. The hitting-set duality and categorical constructions build on established mathematics.
 
 ## Read first
 
 | File | Purpose |
 |---|---|
-| [Independent Creation Barriers](Beacon_Finite_Closure_Independent_Creation_Barriers.md) | The supplied Japanese evaluation, preserved byte-for-byte under its English filename. Its historical verification notes have not been silently rewritten. |
-| [Formal Foundations](Beacon_Finite_Closure_Formal_Foundations_of_Creation_Barriers.md) | Japanese companion report: mathematical statements, theorem map, interpretation, verification scope, self-check, and primary references. |
-| [VALIDATION.log](VALIDATION.log) | Actual local build, axiom-audit, and independent-oracle output for the delivered source. |
+| [Independent Creation Barriers](Beacon_Finite_Closure_Independent_Creation_Barriers.md) | Japanese research evaluation of independent creation barriers, supported by primary literature, institutional analysis, and conditional quantitative models. Historical verification notes are retained. |
+| [Formal Foundations](Beacon_Finite_Closure_Formal_Foundations_of_Creation_Barriers.md) | Japanese formal research report: theorem statements, proof map, interpretation, verification scope, and primary references. |
+| [VALIDATION.log](VALIDATION.log) | Local build, axiom-audit, and independent finite-model verification logs for the original release. |
 
 ### What is proved
 
-- A genuine `Type`-valued constraint diagram has a limit equivalent to its globally compatible designs. Local nonempty or surjective constraints need not have a joint solution; rooted forests with the specified extension property do.
+- A `Type`-valued constraint diagram has a limit equivalent to its globally compatible designs. Local nonempty or surjective constraints need not have a joint solution; rooted forests with the specified extension property do.
 - A repair within the permitted coordinates and a given nonnegative budget exists **if and only if** a permitted hitting set of all minimal frozen obstructions fits the same budget. Empty obstructions and zero weights are included.
 - For an explicit family of `n ≥ 2` possible tasks, the optimal coordinate-change cost is exactly `1` when the task is identified and exactly `n` when one fixed design must work for every indistinguishable task. This is a synthetic model, not a measured cost multiplier.
 - A goal is unreachable in an explicitly supplied transition system exactly when a closed-cut certificate exists. Approval acquisition is modeled as an available, paid transition in a positive example.
 - Every budget-bounded permitted path yields a budget-bounded hitting set under the stated per-edge cost lower bound. The converse holds in the direct-repair model, and can fail for restricted paths.
-- A pinned public handoff theorem is actually imported: retaining only current joined rows cannot replay all future withdrawal verdicts in its six-profile example. Within two specified retention-format choices, one policy-coordinate change is sufficient and necessary. This does **not** reconstruct already-discarded data.
+- A handoff theorem imported from the pinned public Responsibility OS repository establishes that retaining only current joined rows cannot replay all future withdrawal verdicts in its six-profile example. Within two specified retention-format choices, one policy-coordinate change is sufficient and necessary. This does **not** reconstruct already-discarded data.
 
 ## Project contents
 
-Seven Lean files, rather than a separate file for every theorem or example:
+The formal development is organized into five mathematical modules, a root module, and an axiom audit:
 
 | Source | Contents |
 |---|---|
 | `CreationBarriers/Repair.lean` | Shared definitions; weighted repair duality; lower bounds; empty/zero/overlap boundaries. |
-| `CreationBarriers/Category.lean` | Actual categories, functors, limits, pullbacks, refinement; cycle and forest examples; connection to repair. |
+| `CreationBarriers/Category.lean` | Categories, functors, limits, pullbacks, refinement; cycle and forest examples; connection to repair. |
 | `CreationBarriers/Paths.lean` | Reachability, executable finite cut checker, rational incentives, path-cost integration, approval examples. |
 | `CreationBarriers/Discovery.lean` | Inhabited information cells, arbitrary-size uncertainty family, coupled/independent changes, integrated path results. |
-| `CreationBarriers/Bridge.lean` | Corollaries using the real public handoff definitions and theorems. |
+| `CreationBarriers/Bridge.lean` | Corollaries using the published Responsibility OS handoff definitions and theorems. |
 | `CreationBarriers.lean` | Imports every mathematical module. |
 | `Audit.lean` | Fails on missing required results, new safe axioms, or unapproved transitive proof axioms. |
 
-The other files are the three Lake/toolchain files, one GitHub workflow, one
-Python verifier, this README, the two reports, the validation log, `.gitignore`,
-and `SHA256SUMS`. The delivered repository has **18 files**. Downloaded dependencies
-and build artifacts are excluded from the archive.
+The repository also includes a pinned Lake configuration, a Python verifier, GitHub Actions, the research reports, validation logs, and snapshot checksums. Downloaded dependencies and build artifacts are excluded.
 
 ## Reproduce locally
 
@@ -85,16 +86,11 @@ This last command deliberately prints **ORACLE-ONLY** and does not certify Lean.
 | mathlib | `c44e0c8ee63ca166450922a373c7409c5d26b00b` (v4.19.0) |
 | `GhostDriftTheory/responsibility-os-foundations` | `47d02c898fde3922367d497beaf49f1b39839d22` |
 
-All transitive Git revisions are locked in `lake-manifest.json`. The public source
-is fetched as a dependency, not copied or redefined under a lookalike name.
-`verifiable-ai-assurance-core` is not a dependency: its different toolchain is
-not silently merged into this project.
+All transitive Git revisions are locked in `lake-manifest.json`. The published Responsibility OS source is imported at the pinned revision. `verifiable-ai-assurance-core` is not a dependency of this project.
 
 ## GitHub verification
 
-Use this package as the root of a **separate repository**, preserving the
-`.github/workflows/verify.yml` directory. This avoids replacing the Lake
-configuration of the existing mathematical-foundations repository.
+This repository maintains its own Lean project and [verification workflow](.github/workflows/verify.yml), independent of the build configuration of the original mathematical-foundations repository.
 
 The workflow runs on push, pull request, and manual dispatch. It uses a pinned
 checkout action, Elan v4.1.2 with a verified archive SHA-256, the fixed Lean
@@ -102,14 +98,12 @@ toolchain, and the same `python3 verify.py` command used locally. It requests on
 read access and requires no custom secret. Dependency caches accelerate setup;
 this project's proof outputs are built from the checked-out sources.
 
-**Delivery status:** local execution passed; the workflow YAML and its commands
-were checked. A hosted GitHub Actions run is not claimed, because this archive
-has not been pushed to a new repository. No public repository was modified.
+**Verification status:** The original release passed local build, axiom audit, and independent finite-model checks (see [VALIDATION.log](VALIDATION.log)). For the current `main` branch, consult the CI badge above and the [GitHub Actions run history](https://github.com/GhostDriftTheory/beacon-finite-closure-creation-barriers/actions/workflows/verify.yml). A successful run applies to the checked revision and its declared mathematical assumptions.
 
 ## Trust and interpretation
 
 The proof-source check rejects `sorry`, `admit`, `sorryAx`, new `axiom` declarations,
-`native_decide`, and user-written `unsafe` code. The actual Lean audit traverses
+`native_decide`, and user-written `unsafe` code. The Lean audit traverses
 every safe kernel declaration originating in the five proof modules, including
 private declarations and generated proof auxiliaries. Transitive axiom dependencies
 must be contained in `propext`, `Classical.choice`, and `Quot.sound`.
@@ -128,7 +122,6 @@ explicit model inputs. The proofs do not establish that these inputs describe a
 particular company, university, AI system, or research project. Actual cost and
 capability comparisons still require independent observations.
 
-`SHA256SUMS` records the delivered snapshot; use `sha256sum -c SHA256SUMS` before
-editing. Update that snapshot if you intentionally change the files. Third-party
+`SHA256SUMS` records a source snapshot; use `sha256sum -c SHA256SUMS` to check the corresponding files. Update the checksums when intentionally changing the snapshot. Third-party
 dependencies retain their own rights and licensing terms; this package does not
 grant additional rights to them.
