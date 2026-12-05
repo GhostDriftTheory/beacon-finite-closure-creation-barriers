@@ -1,0 +1,471 @@
+BEACON CREATION BARRIERS — DELIVERY VALIDATION
+Delivery date: 2026-12-04 (Japan client date)
+
+Fresh-project check: a separate project directory with no own .lake/build outputs.
+Pinned dependency source trees and official dependency caches were reused.
+All five own mathematical modules and the root were rebuilt.
+The supplied evaluation was retained byte-for-byte under its English filename.
+GitHub workflow YAML parsed; checkout SHA and Elan archive SHA verified.
+No hosted GitHub Actions run or public repository modification is claimed.
+
+=== Fixed upstream project build ===
+✔ [3/11] Built ResponsibilityOS.RowMargin
+✔ [4/11] Built ResponsibilityOS.ObligationLineage
+✔ [5/11] Built ResponsibilityOS.BeaconEvidence
+✔ [6/11] Built ResponsibilityOS.EvidenceDecoding
+✔ [7/11] Built ResponsibilityOS.FourPulseRecovery
+✔ [8/11] Built ResponsibilityOS.ObservationClosure
+✔ [9/11] Built ResponsibilityOS.EvidenceToHandoff
+✔ [10/11] Built ResponsibilityOS
+Build completed successfully.
+
+=== Fresh project: python3 verify.py ===
+PLATFORM Linux-6.18.64-x86_64-with-glibc2.41
+PYTHON 3.12.16
+SOURCE CHECK PASS: seven Lean files; all five mathematical modules imported; forbidden proof tokens absent.
+$ lake env lean --version
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+$ lake --wfail build
+✔ [2836/2842] Built CreationBarriers.Repair
+✔ [2837/2842] Built CreationBarriers.Bridge
+✔ [2838/2842] Built CreationBarriers.Paths
+✔ [2839/2842] Built CreationBarriers.Category
+✔ [2840/2842] Built CreationBarriers.Discovery
+✔ [2841/2842] Built CreationBarriers
+Build completed successfully.
+DEPENDENCY responsibility-os-mathematical-foundations 47d02c898fde3922367d497beaf49f1b39839d22
+DEPENDENCY mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+DEPENDENCY plausible 77e08eddc486491d7b9e470926b3dbe50319451a
+DEPENDENCY LeanSearchClient 25078369972d295301f5a1e53c3e5850cf6d9d4c
+DEPENDENCY importGraph e6a9f0f5ee3ccf7443a0070f92b62f8db12ae82b
+DEPENDENCY proofwidgets c4919189477c3221e6a204008998b0d724f49904
+DEPENDENCY aesop 5d50b08dedd7d69b3d9b3176e0d58a23af228884
+DEPENDENCY Qq fa4f7f15d97591a9cf3aa7724ba371c7fc6dda02
+DEPENDENCY batteries f5d04a9c4973d401c8c92500711518f7c656f034
+DEPENDENCY Cli 02dbd02bc00ec4916e99b04b2245b30200e200d0
+$ lake env lean -DwarningAsError=true CreationBarriers.lean
+$ lake env lean -DwarningAsError=true Audit.lean
+CHECKED CreationBarriers.Categorical.compatibleAssignments_equiv_limit
+  TYPE {V C : Type} →
+  (scope : C → V → Prop) →
+    (X : V → Type u) →
+      (R : (c : C) → CreationBarriers.Categorical.LocalTuple scope X c → Prop) →
+        CategoryTheory.Limits.limit (CreationBarriers.Categorical.constraintDiagram scope X R) ≃
+          CreationBarriers.Categorical.Solutions scope X R
+  AXIOMS [propext, Quot.sound, Classical.choice]
+CHECKED CreationBarriers.Categorical.refinement_preserves_compatibility
+  TYPE ∀ {V C : Type} (scope : C → V → Prop) (X : V → Type u)
+  (R Rnew : (c : C) → CreationBarriers.Categorical.LocalTuple scope X c → Prop),
+  (∀ (c : C) (t : CreationBarriers.Categorical.LocalTuple scope X c), Rnew c t → R c t) →
+    ∀ {x : (v : V) → X v},
+      CreationBarriers.Categorical.Good scope X Rnew x → CreationBarriers.Categorical.Good scope X R x
+  AXIOMS []
+CHECKED CreationBarriers.Categorical.repairFiber_equiv_pullback
+  TYPE {V : Type} →
+  (X : V → Type u) →
+    (a : (v : V) → X v) →
+      (good : ((v : V) → X v) → Prop) →
+        (U : Finset V) →
+          { y // good y ∧ ∀ v ∈ U, y v = a v } ≃
+            CategoryTheory.Limits.pullback (CreationBarriers.Categorical.solutionRestriction X good U)
+              (CreationBarriers.Categorical.fixedValues X a U)
+  AXIOMS [propext, Quot.sound, Classical.choice]
+CHECKED CreationBarriers.Categorical.extendable_iff_pullback_nonempty
+  TYPE ∀ {V : Type} (X : V → Type u) (a : (v : V) → X v) (good : ((v : V) → X v) → Prop) (U : Finset V),
+  CreationBarriers.Extendable a good U ↔
+    Nonempty
+      (CategoryTheory.Limits.pullback (CreationBarriers.Categorical.solutionRestriction X good U)
+        (CreationBarriers.Categorical.fixedValues X a U))
+  AXIOMS [propext, Quot.sound, Classical.choice]
+CHECKED CreationBarriers.Categorical.permitted_pullback_iff_hits
+  TYPE ∀ {V : Type} (X : V → Type u) [inst : DecidableEq V] (a : (v : V) → X v) (good : ((v : V) → X v) → Prop)
+  [inst_1 : Fintype V] (P : Finset V),
+  Nonempty
+      (CategoryTheory.Limits.pullback (CreationBarriers.Categorical.solutionRestriction X good (Finset.univ \ P))
+        (CreationBarriers.Categorical.fixedValues X a (Finset.univ \ P))) ↔
+    CreationBarriers.HitsAll a good P
+  AXIOMS [propext, Quot.sound, Classical.choice]
+CHECKED CreationBarriers.Categorical.commonCore_equiv_limit
+  TYPE {D : Type} →
+  {K : Type u} →
+    (T : D → Type u) →
+      (Accept : (d : D) → K → T d → Prop) →
+        CategoryTheory.Limits.limit (CreationBarriers.Categorical.commonCoreDiagram T Accept) ≃
+          CreationBarriers.Categorical.CommonDesign T Accept
+  AXIOMS [propext, Quot.sound, Classical.choice]
+CHECKED CreationBarriers.Categorical.commonCore_iff_intersection
+  TYPE ∀ {D : Type} {K : Type u} (T : D → Type u) (Accept : (d : D) → K → T d → Prop),
+  (∃ k, ∀ (d : D), ∃ t, Accept d k t) ↔ ∃ k, ∀ (d : D), k ∈ {k | ∃ t, Accept d k t}
+  AXIOMS []
+CHECKED CreationBarriers.Gluing.localSurjectivity_not_globalConsistency
+  TYPE ((∀ (i : Fin 3) (a : Bool), ∃ b, CreationBarriers.Gluing.edgeRelation i a b) ∧
+    ∀ (i : Fin 3) (b : Bool), ∃ a, CreationBarriers.Gluing.edgeRelation i a b) ∧
+  (∀ (k : Fin 3), ∃ x, ∀ (i : Fin 3), i ≠ k → CreationBarriers.Gluing.cycleEdge x i) ∧
+    ¬∃ x, ∀ (i : Fin (2 + 1)), CreationBarriers.Gluing.cycleEdge x i
+  AXIOMS [propext, Quot.sound, Classical.choice]
+CHECKED CreationBarriers.Gluing.proper_subfamilies_feasible_cycle
+  TYPE ∀ {n : ℕ} (I : Finset (Fin (n + 1))), I ≠ Finset.univ → ∃ x, ∀ i ∈ I, CreationBarriers.Gluing.cycleEdge x i
+  AXIOMS [propext, Quot.sound, Classical.choice]
+CHECKED CreationBarriers.Gluing.acyclic_gluing_with_surjective_extensions
+  TYPE ∀ {n : ℕ} (X : Fin n → Type u) (parent : (v : Fin n) → Option (Fin ↑v))
+  (R : (v : Fin n) → (p : Fin ↑v) → X (CreationBarriers.Gluing.parentVertex v p) → X v → Prop),
+  (∀ (v : Fin n), parent v = none → Nonempty (X v)) →
+    (∀ (v : Fin n) (p : Fin ↑v),
+        parent v = some p → ∀ (xp : X (CreationBarriers.Gluing.parentVertex v p)), ∃ xv, R v p xp xv) →
+      ∃ x, ∀ (v : Fin n) (p : Fin ↑v), parent v = some p → R v p (x (CreationBarriers.Gluing.parentVertex v p)) (x v)
+  AXIOMS [Classical.choice]
+CHECKED CreationBarriers.repair_iff_hits_minimal_obstructions
+  TYPE ∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] {X : V → Type v} (a : (i : V) → X i)
+  (good : ((i : V) → X i) → Prop) (P : Finset V),
+  CreationBarriers.Extendable a good (Finset.univ \ P) ↔ CreationBarriers.HitsAll a good P
+  AXIOMS [propext, Quot.sound, Classical.choice]
+CHECKED CreationBarriers.budgetRepair_iff_weightedHittingSet
+  TYPE ∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] {X : V → Type v} (a : (i : V) → X i)
+  (good : ((i : V) → X i) → Prop) (w : V → ℕ) (P : Finset V) (B : ℕ),
+  (∃ y, good y ∧ CreationBarriers.Diff a y ⊆ P ∧ CreationBarriers.Cost w a y ≤ B) ↔
+    ∃ H ⊆ P, CreationBarriers.HitsAll a good H ∧ CreationBarriers.Weight w H ≤ B
+  AXIOMS [propext, Quot.sound, Classical.choice]
+CHECKED CreationBarriers.disjointObstructions_cost_lowerBound
+  TYPE ∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] {X : V → Type v} {I : Type u_1} [inst_2 : Fintype I]
+  (a y : (i : V) → X i) (good : ((i : V) → X i) → Prop),
+  good y →
+    ∀ (U : I → Finset V) (w : V → ℕ) (m : I → ℕ),
+      (∀ (i : I), CreationBarriers.Blocked a good (U i)) →
+        (∀ (i j : I), i ≠ j → Disjoint (U i) (U j)) →
+          (∀ (i : I), ∀ v ∈ U i, m i ≤ w v) → ∑ i, m i ≤ CreationBarriers.Cost w a y
+  AXIOMS [propext, Quot.sound, Classical.choice]
+CHECKED CreationBarriers.impossible_iff_empty_minBlocked
+  TYPE ∀ {V : Type u} {X : V → Type v} (a : (i : V) → X i) (good : ((i : V) → X i) → Prop),
+  (¬∃ y, good y) ↔ CreationBarriers.MinBlocked a good ∅
+  AXIOMS [propext, Quot.sound, Classical.choice]
+CHECKED CreationBarriers.overlappingObstructions_do_not_add
+  TYPE let old := fun x => false;
+let good := fun x => x 1 = true;
+let repaired := fun i => decide (i = 1);
+CreationBarriers.Blocked old good {0, 1} ∧
+  CreationBarriers.Blocked old good {1, 2} ∧ good repaired ∧ CreationBarriers.Cost (fun x => 1) old repaired = 1
+  AXIOMS [propext, Quot.sound, Classical.choice]
+CHECKED CreationBarriers.Discovery.uniformRepair_iff_cellwise_commonDesign
+  TYPE ∀ {A : Type u} {W : Type v} {E : Type w} (good : W → A → Prop) (observation : W → E) (e : E),
+  (∃ y, CreationBarriers.Discovery.CellGood good observation e y) ↔
+    (∃ w, observation w = e) ∧ ∃ y, ∀ (w : W), observation w = e → good w y
+  AXIOMS []
+CHECKED CreationBarriers.Discovery.refinement_preserves_budgetRepair
+  TYPE ∀ {V : Type u} [inst : Fintype V] {X : V → Type v} {W : Type w} {E : Type z} {F : Type u_1} (a : (v : V) → X v)
+  (good : W → ((v : V) → X v) → Prop) (coarse : W → E) (fine : W → F) (f : F → E),
+  (∀ (w : W), coarse w = f (fine w)) →
+    ∀ (e : F),
+      (∃ w, fine w = e) →
+        ∀ (weights : V → ℕ) (P : Finset V) (B : ℕ),
+          (∃ y,
+              CreationBarriers.Discovery.CellGood good coarse (f e) y ∧
+                CreationBarriers.Diff a y ⊆ P ∧ CreationBarriers.Cost weights a y ≤ B) →
+            ∃ y,
+              CreationBarriers.Discovery.CellGood good fine e y ∧
+                CreationBarriers.Diff a y ⊆ P ∧ CreationBarriers.Cost weights a y ≤ B
+  AXIOMS [propext, Quot.sound, Classical.choice]
+CHECKED CreationBarriers.Discovery.cell_budgetRepair_iff_weightedHittingSet
+  TYPE ∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] {X : V → Type v} {W : Type w} {E : Type z}
+  (a : (v : V) → X v) (good : W → ((v : V) → X v) → Prop) (observation : W → E) (e : E) (weights : V → ℕ) (P : Finset V)
+  (B : ℕ),
+  (∃ y,
+      CreationBarriers.Discovery.CellGood good observation e y ∧
+        CreationBarriers.Diff a y ⊆ P ∧ CreationBarriers.Cost weights a y ≤ B) ↔
+    ∃ H ⊆ P,
+      CreationBarriers.HitsAll a (CreationBarriers.Discovery.CellGood good observation e) H ∧
+        CreationBarriers.Weight weights H ≤ B
+  AXIOMS [propext, Quot.sound, Classical.choice]
+CHECKED CreationBarriers.Discovery.known_minimum_one
+  TYPE ∀ {n : ℕ} (i : Fin n),
+  (CreationBarriers.Discovery.WorldGood i (CreationBarriers.Discovery.oneHot i) ∧
+      CreationBarriers.Cost (fun x => 1) (CreationBarriers.Discovery.allFalse n) (CreationBarriers.Discovery.oneHot i) =
+        1) ∧
+    ∀ (y : Fin n → Bool),
+      CreationBarriers.Discovery.WorldGood i y →
+        1 ≤ CreationBarriers.Cost (fun x => 1) (CreationBarriers.Discovery.allFalse n) y
+  AXIOMS [propext, Quot.sound, Classical.choice]
+CHECKED CreationBarriers.Discovery.robust_minimum_n
+  TYPE ∀ {n : ℕ},
+  2 ≤ n →
+    (CreationBarriers.Discovery.RobustGood n (CreationBarriers.Discovery.allTrue n) ∧
+        CreationBarriers.Cost (fun x => 1) (CreationBarriers.Discovery.allFalse n)
+            (CreationBarriers.Discovery.allTrue n) =
+          n) ∧
+      ∀ (y : Fin n → Bool),
+        CreationBarriers.Discovery.RobustGood n y →
+          CreationBarriers.Cost (fun x => 1) (CreationBarriers.Discovery.allFalse n) y = n
+  AXIOMS [propext, Quot.sound, Classical.choice]
+CHECKED CreationBarriers.Discovery.minimal_obstructions_singletons
+  TYPE ∀ {n : ℕ},
+  2 ≤ n →
+    ∀ (U : Finset (Fin n)),
+      CreationBarriers.MinBlocked (CreationBarriers.Discovery.allFalse n) (CreationBarriers.Discovery.RobustGood n) U ↔
+        ∃ i, U = {i}
+  AXIOMS [propext, Quot.sound, Classical.choice]
+CHECKED CreationBarriers.Discovery.connected_equalities_force_rework
+  TYPE ∀ (n : ℕ) (y : Fin (n + 1) → Bool),
+  CreationBarriers.Discovery.ChainGood n y →
+    CreationBarriers.Diff (CreationBarriers.Discovery.allFalse (n + 1)) y = Finset.univ ∧
+      CreationBarriers.Cost (fun x => 1) (CreationBarriers.Discovery.allFalse (n + 1)) y = n + 1
+  AXIOMS [propext, Quot.sound, Classical.choice]
+CHECKED CreationBarriers.Discovery.integrated_gap_family
+  TYPE ∀ {n : ℕ},
+  2 ≤ n →
+    ∀ (P : Finset (Fin n)) (B : ℕ),
+      (CreationBarriers.Discovery.DirectTaskReachable (CreationBarriers.Discovery.RobustGood n) P B ↔
+          P = Finset.univ ∧ n ≤ B) ∧
+        ∀ i ∈ P, 1 ≤ B → CreationBarriers.Discovery.DirectTaskReachable (CreationBarriers.Discovery.WorldGood i) P B
+  AXIOMS [propext, Quot.sound, Classical.choice]
+CHECKED CreationBarriers.restrictedReachability_mono
+  TYPE ∀ {S : Type s} {restricted technical : S → S → Prop},
+  (∀ {a b : S}, restricted a b → technical a b) →
+    ∀ {start finish : S},
+      CreationBarriers.ResearchReachable restricted start finish →
+        CreationBarriers.ResearchReachable technical start finish
+  AXIOMS []
+CHECKED CreationBarriers.unreachable_iff_closedCut
+  TYPE ∀ {S : Type s} (step : S → S → Prop) (start : S) (goal : S → Prop),
+  (¬∃ finish, CreationBarriers.ResearchReachable step start finish ∧ goal finish) ↔
+    ∃ cut, CreationBarriers.ClosedCut step start goal cut
+  AXIOMS []
+CHECKED CreationBarriers.checkUnreachable_correct
+  TYPE ∀ {S : Type s} [inst : Fintype S] [inst_1 : DecidableEq S] (step : S → S → Prop) [inst_2 : DecidableRel step]
+  (start : S) (goal : S → Prop) [inst_3 : DecidablePred goal],
+  CreationBarriers.checkUnreachable step start goal = true ↔
+    ¬∃ finish, CreationBarriers.ResearchReachable step start finish ∧ goal finish
+  AXIOMS [propext, Quot.sound, Classical.choice]
+CHECKED CreationBarriers.PathExamples.endpointFeasible_not_pathFeasible
+  TYPE (∃ y,
+    y = CreationBarriers.PathExamples.stageDesign 2 ∧
+      CreationBarriers.Diff (CreationBarriers.PathExamples.stageDesign 0) y ⊆ Finset.univ ∧
+        CreationBarriers.Cost (fun x => 1) (CreationBarriers.PathExamples.stageDesign 0) y ≤ 2) ∧
+  ¬∃ spent, CreationBarriers.CostedPath CreationBarriers.PathExamples.restrictedStep (fun x x => 1) 0 2 spent
+  AXIOMS [propext, Quot.sound, Classical.choice]
+CHECKED CreationBarriers.PathExamples.approval_acquisition_restores_path
+  TYPE CreationBarriers.CostedPath CreationBarriers.PathExamples.approvalStep (fun x x => 1) (0, false) (2, true) 3
+  AXIOMS [propext]
+CHECKED CreationBarriers.Economics.privateStop_socialContinue_possible
+  TYPE ∀ (internal external recovery : ℚ),
+  0 ≤ recovery ∧ recovery < 1 →
+    0 < external →
+      ∃ cost,
+        CreationBarriers.Economics.privateNet internal external recovery cost < 0 ∧
+          0 < CreationBarriers.Economics.socialNet internal external cost ∧
+            internal + recovery * external < cost ∧ cost < internal + external ∧ (0 ≤ internal → 0 < cost)
+  AXIOMS [propext, Quot.sound, Classical.choice]
+CHECKED CreationBarriers.reachableRepair_requires_permitted_hittingSet
+  TYPE ∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] {X : V → Type v} {S : Type s} {step : S → S → Prop}
+  {edgeCost : S → S → ℕ} (design : S → (z : V) → X z) (w : V → ℕ) (permitted : Finset V)
+  (good : ((z : V) → X z) → Prop),
+  (∀ {p q : S}, step p q → CreationBarriers.Diff (design p) (design q) ⊆ permitted) →
+    (∀ {p q : S}, step p q → CreationBarriers.Cost w (design p) (design q) ≤ edgeCost p q) →
+      ∀ {start finish : S} {spent budget : ℕ},
+        CreationBarriers.CostedPath step edgeCost start finish spent →
+          good (design finish) →
+            spent ≤ budget →
+              ∃ hit ⊆ permitted,
+                CreationBarriers.HitsAll (design start) good hit ∧ CreationBarriers.Weight w hit ≤ budget
+  AXIOMS [propext, Quot.sound, Classical.choice]
+CHECKED CreationBarriers.directRepair_complete_iff
+  TYPE ∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] {X : V → Type v} (a : (z : V) → X z)
+  (good : ((z : V) → X z) → Prop) (w : V → ℕ) (permitted : Finset V) (budget : ℕ),
+  (∃ y spent,
+      CreationBarriers.CostedPath (fun x y => CreationBarriers.Diff x y ⊆ permitted) (CreationBarriers.Cost w) a y
+          spent ∧
+        good y ∧ spent ≤ budget) ↔
+    ∃ hit ⊆ permitted, CreationBarriers.HitsAll a good hit ∧ CreationBarriers.Weight w hit ≤ budget
+  AXIOMS [propext, Quot.sound, Classical.choice]
+CHECKED CreationBarriers.PublicBridge.good_iff_keyed_certificate
+  TYPE ∀ (d : CreationBarriers.PublicBridge.Design), CreationBarriers.PublicBridge.Good d ↔ d 1 = true
+  AXIOMS [propext]
+CHECKED CreationBarriers.PublicBridge.old_design_supports_current_row_queries
+  TYPE ∀ {T : Type} (query : CreationBarriers.PublicBridge.CurrentRows → T),
+  ∃ decode,
+    ∀ (p : ResponsibilityOS.Handoff.Example.Profile),
+      decode (CreationBarriers.PublicBridge.retain CreationBarriers.PublicBridge.oldDesign p) =
+        query (ResponsibilityOS.Handoff.Example.currentRows p)
+  AXIOMS [propext]
+CHECKED CreationBarriers.PublicBridge.repaired_target_is_raw
+  TYPE ∀ (p : ResponsibilityOS.Handoff.Example.Profile),
+  CreationBarriers.PublicBridge.target p =
+    ResponsibilityOS.Handoff.upperVerdict 3
+      (ResponsibilityOS.Handoff.maximum
+        (ResponsibilityOS.Handoff.rawTotals ResponsibilityOS.Handoff.Example.leftRows
+          (ResponsibilityOS.Handoff.Example.rightRows p) ResponsibilityOS.Handoff.Example.keys
+          ResponsibilityOS.Handoff.Example.afterWithdrawal))
+  AXIOMS [propext, Quot.sound]
+CHECKED CreationBarriers.PublicBridge.repaired_verdict_matches_raw
+  TYPE ∀ (p : ResponsibilityOS.Handoff.Example.Profile),
+  CreationBarriers.PublicBridge.target p =
+    ResponsibilityOS.Handoff.rawVerdict 3
+      (ResponsibilityOS.Handoff.rawTotals ResponsibilityOS.Handoff.Example.leftRows
+        (ResponsibilityOS.Handoff.Example.rightRows p) ResponsibilityOS.Handoff.Example.keys
+        ResponsibilityOS.Handoff.Example.afterWithdrawal)
+  AXIOMS [propext, Quot.sound, Classical.choice]
+CHECKED CreationBarriers.PublicBridge.keyed_coordinate_minimal
+  TYPE CreationBarriers.MinBlocked CreationBarriers.PublicBridge.oldDesign CreationBarriers.PublicBridge.Good {1}
+  AXIOMS [propext, Quot.sound]
+CHECKED CreationBarriers.PublicBridge.public_hittingSet_iff
+  TYPE ∀ (P : Finset (Fin 2)) (B : ℕ),
+  (∃ H ⊆ P,
+      CreationBarriers.HitsAll CreationBarriers.PublicBridge.oldDesign CreationBarriers.PublicBridge.Good H ∧
+        CreationBarriers.Weight (fun x => 1) H ≤ B) ↔
+    1 ∈ P ∧ 1 ≤ B
+  AXIOMS [propext, Quot.sound, Classical.choice]
+AUDIT PASS: 334 safe kernel declarations, including 226 theorem declarations; 132 compiler runtime stages excluded, in 5 modules; 37 required result names present. Counts include auxiliary declarations and are not counts of research contributions. Allowed axioms: [propext,
+ Classical.choice,
+ Quot.sound].
+{
+  "status": "PASS; synthetic finite oracle, not empirical R&D cost measurements",
+  "weighted_duality_comparisons": 33312,
+  "closed_cut_comparisons": 1536,
+  "parity": {
+    "triangle_solutions": 0,
+    "tree_solutions": 2,
+    "each_two_constraints_solutions": 2
+  },
+  "robust_examples": [
+    {
+      "n": 2,
+      "local_costs": [
+        1,
+        1
+      ],
+      "robust_cost": 2,
+      "minimal_blocks": [
+        1,
+        2
+      ],
+      "one_component_frozen": null
+    },
+    {
+      "n": 3,
+      "local_costs": [
+        1,
+        1,
+        1
+      ],
+      "robust_cost": 3,
+      "minimal_blocks": [
+        1,
+        2,
+        4
+      ],
+      "one_component_frozen": null
+    },
+    {
+      "n": 4,
+      "local_costs": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "robust_cost": 4,
+      "minimal_blocks": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "one_component_frozen": null
+    },
+    {
+      "n": 5,
+      "local_costs": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "robust_cost": 5,
+      "minimal_blocks": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      "one_component_frozen": null
+    },
+    {
+      "n": 6,
+      "local_costs": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "robust_cost": 6,
+      "minimal_blocks": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "one_component_frozen": null
+    },
+    {
+      "n": 7,
+      "local_costs": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "robust_cost": 7,
+      "minimal_blocks": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64
+      ],
+      "one_component_frozen": null
+    },
+    {
+      "n": 8,
+      "local_costs": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "robust_cost": 8,
+      "minimal_blocks": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128
+      ],
+      "one_component_frozen": null
+    }
+  ],
+  "path_examples": {
+    "endpoint_cost": 2,
+    "technical_reachable": true,
+    "restricted_reachable": false,
+    "approval_extended_reachable": true,
+    "each_world_has_path_but_no_common_path": true
+  },
+  "empty_zero_and_overlap_boundaries": "PASS"
+}
+VERIFICATION PASS: build, source coverage, pinned revisions, kernel-axiom audit, and finite oracles.
