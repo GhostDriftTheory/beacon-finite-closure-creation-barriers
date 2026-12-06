@@ -2,12 +2,12 @@
 
 [![Verify Lean and independent finite models](https://github.com/GhostDriftTheory/beacon-finite-closure-creation-barriers/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/GhostDriftTheory/beacon-finite-closure-creation-barriers/actions/workflows/verify.yml)
 
-This repository complements [Responsibility OS — Mathematical Foundations](https://github.com/GhostDriftTheory/responsibility-os-foundations) by formalizing the structural barriers that can arise when independently creating a cross-domain mathematical assurance framework such as Beacon × Finite Closure.
+This repository complements [Responsibility OS — Mathematical Foundations](https://github.com/GhostDriftTheory/responsibility-os-foundations) by formalizing the structural barriers that can arise when independently creating a mathematical assurance framework such as Beacon × Finite Closure that crosses both application domains and distinct kinds of assurance claims.
 
 Using category theory and Lean 4, it connects four dimensions of independent creation:
 
 - **Problem discovery** — the additional design burden when relevant requirements remain unidentified.
-- **Mathematical integration** — the conditions under which locally valid results can be assembled into a globally compatible design.
+- **Mathematical integration** — the conditions under which locally valid results, their assumptions, and their evidence dependencies can be assembled into a globally compatible design.
 - **Economic constraints** — the minimum repair cost and its relationship to available resources.
 - **Organizational constraints** — the reachability of technically feasible designs under permitted research paths.
 
@@ -19,7 +19,7 @@ The central question is not whether individual mathematical components can be un
 
 | File | Purpose |
 |---|---|
-| [Independent Creation Barriers](Beacon_Finite_Closure_Independent_Creation_Barriers.md) | Japanese research evaluation of independent creation barriers, supported by primary literature, institutional analysis, and conditional quantitative models. Historical verification notes are retained. |
+| [Independent Creation Barriers](Beacon_Finite_Closure_Independent_Creation_Barriers.md) | Japanese research evaluation of independent creation barriers, supported by primary literature, institutional analysis, and conditional quantitative models. Includes the December 6 cross-assurance extension of the upstream research target; historical verification notes are retained. |
 | [Formal Foundations](Beacon_Finite_Closure_Formal_Foundations_of_Creation_Barriers.md) | Japanese formal research report: theorem statements, proof map, interpretation, verification scope, and primary references. |
 | [VALIDATION.log](VALIDATION.log) | Local build, axiom-audit, and independent finite-model verification logs for the original release. |
 
@@ -31,6 +31,22 @@ The central question is not whether individual mathematical components can be un
 - A goal is unreachable in an explicitly supplied transition system exactly when a closed-cut certificate exists. Approval acquisition is modeled as an available, paid transition in a positive example.
 - Every budget-bounded permitted path yields a budget-bounded hitting set under the stated per-edge cost lower bound. The converse holds in the direct-repair model, and can fail for restricted paths.
 - A handoff theorem imported from the pinned public Responsibility OS repository establishes that retaining only current joined rows cannot replay all future withdrawal verdicts in its six-profile example. Within two specified retention-format choices, one policy-coordinate change is sufficient and necessary. This does **not** reconstruct already-discarded data.
+
+## What the cross-assurance extension adds to the research target
+
+The [December 6 Responsibility OS extension](https://github.com/GhostDriftTheory/responsibility-os-foundations/tree/911660d57f20ae9a38605120375b8ca58713a096) makes the integration problem more concrete. Its contribution is not merely applying one numerical threshold in different industries: it derives a single-execution state guarantee and two intervention-specific relational guarantees from a shared Beacon-based mathematical structure, then connects their evidence requirements to review duties and responsibility succession.
+
+| Assurance question in the declared model | Distinct mathematical requirement |
+|---|---|
+| System safety | Bound the state of one execution, using the initial observation certificate and a dynamic envelope. |
+| AI influence | Bound the difference from the execution with the AI intervention removed, keeping the plant, initial state and other inputs fixed. |
+| Cyber influence | Bound the difference from the execution with the specified external intervention removed; the joint exclusion of simultaneous cyber inputs supports the tighter bound. |
+
+In the two-coordinate, two-step instance, withdrawing the joint exclusion leaves safety and AI-influence guarantees established, but admits a concrete cyber-influence counterexample. The receiver recomputes the current evidence and enrolls the resulting review duty; numerical guarantees cannot substitute for attribution, authority, approval, authenticity, execution or effect evidence. The generic paired-trajectory bounds apply to arbitrary finite dimensions and horizons under their hypotheses; the integrated receiver is a specified finite-model construction. See the upstream [research report (§§3.5, 4.4, 5.6)](https://github.com/GhostDriftTheory/responsibility-os-foundations/blob/911660d57f20ae9a38605120375b8ca58713a096/research_report_ja.md) and [CrossAssurance.lean](https://github.com/GhostDriftTheory/responsibility-os-foundations/blob/911660d57f20ae9a38605120375b8ca58713a096/ResponsibilityOS/CrossAssurance.lean).
+
+**Why this matters for independent creation.** The target now exposes concrete dependencies between requirement discovery, observation design, single- and paired-execution bounds, joint constraints, evidence withdrawal and obligation lineage. A design that satisfies one local requirement need not satisfy the others. This is a technically grounded way to identify potential repair coordinates and test integration burden using the barrier framework. It is not a new repair-cost lower bound for the entire Beacon system, evidence that alternative methods cannot meet the same requirements, or a measured research-cost multiplier. Alternative mathematical routes remain admissible in a fair independent-creation comparison. Reduced conditional review duties in the model are also distinct from measured operational savings and from the cost of creating the technology.
+
+**Two different revisions, two different roles.** The new upstream results are cited as evidence about the research target, not imported into this project's proofs. `CreationBarriers/Bridge.lean`, the pinned Lake dependencies and the axiom audit remain unchanged. The new cross-assurance proofs are verified in their own upstream project ([CI run](https://github.com/GhostDriftTheory/responsibility-os-foundations/actions/runs/47641154310)); this repository's existing formal bridge still concerns the pinned six-profile handoff example and its two retention-format choices.
 
 ## Project contents
 
@@ -86,7 +102,7 @@ This last command deliberately prints **ORACLE-ONLY** and does not certify Lean.
 | mathlib | `c44e0c8ee63ca166450922a373c7409c5d26b00b` (v4.19.0) |
 | `GhostDriftTheory/responsibility-os-foundations` | `47d02c898fde3922367d497beaf49f1b39839d22` |
 
-All transitive Git revisions are locked in `lake-manifest.json`. The published Responsibility OS source is imported at the pinned revision. `verifiable-ai-assurance-core` is not a dependency of this project.
+All transitive Git revisions are locked in `lake-manifest.json`. The published Responsibility OS source is imported at the pinned revision. The cross-assurance results at [`911660d`](https://github.com/GhostDriftTheory/responsibility-os-foundations/tree/911660d57f20ae9a38605120375b8ca58713a096) are a separate documentary reference, not a dependency upgrade. `verifiable-ai-assurance-core` is not a dependency of this project.
 
 ## GitHub verification
 
@@ -120,7 +136,9 @@ The Lean cut checker is executable exhaustive search, not an efficient BFS claim
 Weights, coordinate granularity, allowed transitions, and acceptable worlds are
 explicit model inputs. The proofs do not establish that these inputs describe a
 particular company, university, AI system, or research project. Actual cost and
-capability comparisons still require independent observations.
+capability comparisons still require independent observations. In particular, the
+upstream cross-assurance example identifies constraints that an equivalent design
+must address; no proof here establishes their minimum real-world integration cost.
 
 `SHA256SUMS` records a source snapshot; use `sha256sum -c SHA256SUMS` to check the corresponding files. Update the checksums when intentionally changing the snapshot. Third-party
 dependencies retain their own rights and licensing terms; this package does not
