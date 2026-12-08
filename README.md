@@ -48,6 +48,46 @@ In the two-coordinate, two-step instance, withdrawing the joint exclusion leaves
 
 **Two different revisions, two different roles.** The new upstream results are cited as evidence about the research target, not imported into this project's proofs. `CreationBarriers/Bridge.lean`, the pinned Lake dependencies and the axiom audit remain unchanged. The new cross-assurance proofs are verified in their own upstream project ([CI run](https://github.com/GhostDriftTheory/responsibility-os-foundations/actions/runs/47641154310)); this repository's existing formal bridge still concerns the pinned six-profile handoff example and its two retention-format choices.
 
+## The mathematical research target as of December 8, 2026
+
+The subsequent releases make the target of independent creation more precise: it is not just a collection of assurance techniques, but a mathematical framework for generating finite guarantees, preserving their meaning and responsibility obligations, and identifying the conditions under which assurance can be maintained economically.
+
+| Repository | Research question |
+|---|---|
+| [Beacon × Finite Closure — Mathematical Foundations](https://github.com/GhostDriftTheory/beacon-finite-closure-foundations/tree/53bb250c5906fdca613ffbdbb512673273d299c7) | When can a specified guarantee be realized using finite observations and an exact finite representation? |
+| [Responsibility OS — Mathematical Foundations](https://github.com/GhostDriftTheory/responsibility-os-foundations/tree/7c3f08d5abd07ee00b5f48ae2601386923302387) | How can justified decisions, evidence-dependent guarantees, and responsibility obligations be maintained as experience accumulates and conditions change? |
+| [Beacon × Finite Closure — Mathematical Foundations of Assurance Economics](https://github.com/GhostDriftTheory/beacon-finite-closure-economics/tree/0451ddcdfe8bf546e85adfd5b2c7150aa3a0fb18) | Under what conditions can assurance work and lifecycle costs be reduced without sacrificing required judgments, legitimate choices, or responsibility continuity? |
+| **Creation Barriers (this repository)** | What structural obstructions can arise when independently discovering and integrating the requirements of such a framework, under declared repair costs and permitted research paths? |
+
+### How the later results refine the four existing barriers
+
+The new research makes the requirements of the target more explicit. It does not add a fifth barrier or establish that each of these requirements is necessarily difficult for every independent researcher.
+
+| Existing barrier | Concrete question exposed by the expanded target |
+|---|---|
+| **Problem discovery** | Which future judgments, legitimate choices, evidence changes and responsibility obligations must a design preserve? Identifying only current verdicts is insufficient when permitted future events distinguish states that currently look identical. |
+| **Mathematical integration** | Can numerical residuals, property-dependent observation conditions, evidence withdrawal, judgment evolution, and obligation lineage be made mutually consistent? Can a single information-state projection preserve the required future answers, legitimate choices and economic semantics? |
+| **Economic constraints** | Can the design meet its assurance requirements while controlling observation, configuration, evidence maintenance and revalidation costs? Which information must be retained to preserve not only a verdict but also the optimal future cost? |
+| **Organizational constraints** | Can a technically feasible design be reached through the allowed research and integration steps, with access to the required evidence, expertise, resources and approvals? Technical feasibility alone does not establish such reachability. |
+
+Three concrete results provide a basis for examining these questions:
+
+- **Finite assurance:** `finite_realizer_iff` and `separated_family_injects` in the [finite-closure proof source](https://github.com/GhostDriftTheory/beacon-finite-closure-foundations/blob/53bb250c5906fdca613ffbdbb512673273d299c7/BeaconFiniteClosure.lean) identify the finite-index and observation-separation conditions for exact realization and the information that distinguishable future responses require. The concrete Beacon window theorems derive exact observation conditions for specified numerical guarantees.
+- **Judgment evolution and continuity:** `envelope_two_sided_growth`, `prune_preserves_bound`, and `Integration.received_history_preserves_sources` in [AssuranceEvolution.lean](https://github.com/GhostDriftTheory/responsibility-os-foundations/blob/7c3f08d5abd07ee00b5f48ae2601386923302387/ResponsibilityOS/AssuranceEvolution.lean) establish conditional growth of justified acceptance and refutation, support-aware preservation of bounds under withdrawal, and the continuation of source-scoped obligations. A stable judgment origin does not make stale evidence valid, and recovery of a guarantee does not itself discharge a prior duty.
+- **Assurance economics:** `Integration.joint_future_choices_and_cost` in [AssuranceEconomics.lean](https://github.com/GhostDriftTheory/beacon-finite-closure-economics/blob/0451ddcdfe8bf546e85adfd5b2c7150aa3a0fb18/AssuranceEconomics.lean) connects future judgment, legitimate choice and finite-horizon cost preservation under a common projection and explicit compatibility conditions. `Economics.same_capabilities_same_optimum` establishes equality of finite optima under mutual cost-nonincreasing simulation of the declared candidate families. The economics release passed its own [Lean build and axiom audit](https://github.com/GhostDriftTheory/beacon-finite-closure-economics/actions/runs/47983653404).
+
+These are concrete requirements and failure modes for an independent-creation comparison, not an enumeration of mandatory implementation components. For example, retaining a current verdict but losing a distinction needed after evidence withdrawal can create a repair obligation; retaining future verdicts but losing evidence-lifetime or cost distinctions can invalidate an economic abstraction. An alternative design that preserves the required semantics by another mathematical route is equally admissible. The existing repair and path theorems can be applied only after a comparison specifies its design space, information conditions, acceptance predicates, weights, and permitted transitions.
+
+### Creation cost is not operating cost
+
+**The economics of creating a mathematical framework and the economics of operating with it are distinct research questions.** The cost of discovering requirements, constructing proofs and integrating a design is not the same as the cost of obtaining, maintaining and updating assurance in a deployed system. A framework can reduce recurring work under stated conditions without establishing any particular cost of independently creating it. Conversely, a structural obstruction in a declared research model does not establish savings in operation.
+
+The published economics examples quantify the value of specified observation capabilities and evidence lifetimes under synthetic prices. They are not empirical savings attributable exclusively to Beacon, and must not be used as multipliers for independent-creation costs. Comparisons should permit competing approaches to use their own strongest legitimate constructions, including shared proofs, adaptive observation, abstractions and evidence reuse. Equivalence, lower cost for an alternative, and null results are all admissible outcomes.
+
+Public release also changes the information available to a researcher: reproducing, checking, or independently reimplementing a disclosed construction is a different task from discovering its requirements and mathematical relationships without access to that construction. The new releases make reproduction and criticism easier; they do not retrospectively establish the historical cost or difficulty of independent discovery.
+
+**Verification boundary.** The three related releases above are documentary references to the expanded research target, at explicitly identified revisions. They are not new Lean dependencies of this repository. Its existing `CreationBarriers/Bridge.lean` still imports the pinned handoff example described above; no new theorem here proves a repair-cost lower bound for the expanded framework, a minimum research team size, or the impossibility of an equivalent alternative. The Lean source, dependency pins, research reports and historical validation records of this repository are unchanged by this README update.
+
 ## Project contents
 
 The formal development is organized into five mathematical modules, a root module, and an axiom audit:
